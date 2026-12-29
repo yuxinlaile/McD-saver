@@ -196,7 +196,7 @@ class TestDocumentationSync:
 
     def test_skill_tree_lists_site_docs_and_tooling(self):
         skill = read("SKILL.md")
-        expected = ["demo.html", "index.html", "workbuddy.md",
+        expected = ["demo.html", "index.html",
                     "assets/banner.svg", "check_toc.py", "build_releases.py"]
         missing = [name for name in expected if name not in skill]
         assert not missing, "SKILL.md 目录树缺少：{0}".format(sorted(missing))
@@ -207,7 +207,7 @@ class TestDocumentationSync:
     def test_contest_required_files_present(self):
         """赛事要求的参赛文件必须齐全（报名 Issue 中亦作此声明）。"""
         for name in ("README.md", "CONTEST_DECLARATION.md", "MCP_INTEGRATION.md",
-                     "mcp-config.example.json", "workbuddy.md"):
+                     "mcp-config.example.json"):
             assert (ROOT / name).exists(), "缺少参赛要求文件：{0}".format(name)
 
 
@@ -234,42 +234,6 @@ class TestNeutralWording:
             if hits:
                 offenders.append("{0}: {1}".format(path.relative_to(ROOT), "、".join(hits)))
         assert not offenders, "更新说明类文件仍含来源表述：{0}".format(offenders)
-
-    def test_workbuddy_md_is_contest_ready(self):
-        """workbuddy.md 只含开发上下文，不出现运营类内部表述。"""
-        text = read("workbuddy.md")
-        assert "WorkBuddy" in text and "麦当劳" in text
-        for marker in ("promotion/", "Star 目标", "渠道矩阵"):
-            assert marker not in text, "workbuddy.md 含内部运营表述：{0}".format(marker)
-
-
-class TestWorkbuddyFacts:
-    """workbuddy.md 的统计数字与版本里程碑必须跟仓库同步（该文件是参赛核验材料）。"""
-
-    def test_test_count_matches(self):
-        text = read("workbuddy.md")
-        counts = set(re.findall(r"(\d+) 项单元测试", text))
-        assert counts, "workbuddy.md 未标注单元测试数量"
-        assert len(counts) == 1, "workbuddy.md 内部测试计数自相矛盾：{0}".format(sorted(counts))
-        assert counts.pop() == re.search(r"Tests-(\d+)%20passed", read("README.md")).group(1), \
-            "workbuddy.md 的测试计数与 README 徽章不一致"
-
-    def test_release_count_matches(self):
-        text = read("workbuddy.md")
-        match = re.search(r"(\d+) 个发布版本，截至 v(\d+\.\d+\.\d+)", text)
-        assert match, "workbuddy.md 应写成「N 个发布版本，截至 vX.Y.Z」"
-        counted, upto = int(match.group(1)), match.group(2)
-        folders = [p.name[1:] for p in (ROOT / "releases").iterdir()
-                   if p.is_dir() and re.match(r"^v\d+\.\d+\.\d+$", p.name)]
-        expected = [v for v in folders
-                    if tuple(int(x) for x in v.split(".")) <= tuple(int(x) for x in upto.split("."))]
-        assert counted == len(expected), (
-            "workbuddy.md 称截至 v{0} 共 {1} 个发布版本，实际为 {2} 个".format(upto, counted, len(expected)))
-
-    def test_milestone_table_covers_current_version(self):
-        text = read("workbuddy.md")
-        assert "| v{0} |".format(client_version()) in text, \
-            "workbuddy.md 的版本里程碑表缺少当前版本 v{0}".format(client_version())
 
 
 class TestProcessDocs:

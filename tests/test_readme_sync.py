@@ -208,3 +208,40 @@ class TestDemoSampleCounts:
         assert "{0} 项菜单".format(menu) in text, "README 未写明菜单条数 {0}".format(menu)
         assert "{0} 张券".format(coupons) in text, "README 未写明券条数 {0}".format(coupons)
         assert "{0} 条团购".format(deals) in text, "README 未写明团购条数 {0}".format(deals)
+
+
+class TestSyncReadmeMain:
+    """sync_readme.main 的 CLI 分支（覆盖率报告待补项）。"""
+
+    def test_write_updates_drifted_readme(self, tmp_path, monkeypatch, capsys):
+        zh = tmp_path / "README.md"
+        zh.write_text("旧内容", encoding="utf-8")
+        monkeypatch.setattr(sync_readme, "repo_root", lambda: tmp_path)
+        monkeypatch.setattr(sync_readme, "sync", lambda root, limit: {"README.md": "新内容"})
+        assert sync_readme.main(["--write"]) == 0
+        assert zh.read_text(encoding="utf-8") == "新内容"
+        assert "已更新: README.md" in capsys.readouterr().out
+
+    def test_write_no_change_prints_unchanged(self, tmp_path, monkeypatch, capsys):
+        zh = tmp_path / "README.md"
+        zh.write_text("已同步", encoding="utf-8")
+        monkeypatch.setattr(sync_readme, "repo_root", lambda: tmp_path)
+        monkeypatch.setattr(sync_readme, "sync", lambda root, limit: {"README.md": "已同步"})
+        assert sync_readme.main(["--write"]) == 0
+        assert "无需变更: README.md" in capsys.readouterr().out
+
+    def test_check_reports_drift_with_exit_code_1(self, tmp_path, monkeypatch, capsys):
+        zh = tmp_path / "README.md"
+        zh.write_text("旧内容", encoding="utf-8")
+        monkeypatch.setattr(sync_readme, "repo_root", lambda: tmp_path)
+        monkeypatch.setattr(sync_readme, "sync", lambda root, limit: {"README.md": "新内容"})
+        assert sync_readme.main(["--check"]) == 1
+        assert "不同步" in capsys.readouterr().err
+
+    def test_sync_runtime_error_returns_1(self, monkeypatch, capsys):
+        monkeypatch.setattr(sync_readme, "repo_root", lambda: REPO)
+        def _boom(root, limit):
+            raise RuntimeError("CHANGELOG 缺少标记")
+        monkeypatch.setattr(sync_readme, "sync", _boom)
+        assert sync_readme.main(["--check"]) == 1
+        assert "CHANGELOG 缺少标记" in capsys.readouterr().err

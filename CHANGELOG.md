@@ -3,7 +3,7 @@
 本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 格式，
 版本号遵循项目自定义 `z.x.y` 规则（修订号 ≤3、次版本号 ≤6，超限进位），由 `scripts/version.py` 递增并同步发布文件。
 
-> 历史条目中的 `docs/development-log.md` 已于 v2.2.2 并入 `workbuddy.md`（该文件不再存在）。
+> 历史条目中的 `docs/development-log.md` 与 `workbuddy.md` 均已从仓库移除，仅在历史记录中保留当时的事实描述。
 > `1.0.0` / `1.1.0` 为未发行里程碑：没有对应的 git tag 与 `releases/` 产物，`releases/` 从 `1.2.0` 起。
 
 ## [2.6.0] - 2026-10-23

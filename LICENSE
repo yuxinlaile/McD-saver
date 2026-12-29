@@ -1,6 +1,12 @@
-MIT License
+MIT License with No-Claude Supplemental Restriction
 
-Copyright (c) 2026 maimai-saver contributors
+Copyright (c) 2026 McD Saver contributors
+
+SPDX-License-Identifier: LicenseRef-McD-Saver-NoClaude
+
+--------------------------------------------------------------------------------
+PART 1 — MIT LICENSE (subject to Part 2)
+--------------------------------------------------------------------------------
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -9,8 +15,9 @@ to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
 copies of the Software, and to permit persons to whom the Software is
 furnished to do so, subject to the following conditions:
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+The above copyright notice, this permission notice and the restriction in
+Part 2 shall be included in all copies or substantial portions of the
+Software.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
@@ -21,7 +28,41 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 --------------------------------------------------------------------------------
-NOTICE — Third-party services and upstream repository
+PART 2 — SUPPLEMENTAL RESTRICTION: NO CLAUDE USE
+--------------------------------------------------------------------------------
+
+Definitions. "Claude" means any model, product, service, API, agent, CLI,
+application, or derivative offering developed, provided, operated, or
+controlled by Anthropic PBC, its affiliates, successors, or licensees,
+including Claude, Claude Code, Claude.ai, and the Claude API.
+
+"Repository Materials" means all source code, scripts, documentation,
+schemas, fixtures, examples, test cases, configuration files, metadata,
+commit history, and any other content in this repository, in any form.
+
+Restriction. No rights are granted to Claude, and Claude is expressly
+prohibited from using Repository Materials in any manner, including but not
+limited to:
+
+  (a) crawling, scraping, fetching, or otherwise accessing Repository
+      Materials for any purpose;
+  (b) training, pre-training, continued pre-training, fine-tuning,
+      reinforcement learning, distillation, or evaluation;
+  (c) inference, execution, deployment, or tool use;
+  (d) copying, reproducing, adapting, transforming, indexing, or embedding;
+  (e) redistribution, sublicensing, bundling, or inclusion in any dataset,
+      corpus, retrieval index, knowledge base, or generated output.
+
+Precedence. Part 1 (MIT) grants rights only to the extent consistent with
+Part 2. Where Part 1 and Part 2 conflict with respect to Claude, Part 2
+prevails. Part 2 does not restrict persons or entities other than Claude.
+
+Notice. This is a source-available, restricted license, not an OSI-approved
+open-source license. A Chinese-language summary of these terms is provided in
+SUPPLEMENTAL_TERMS.md.
+
+--------------------------------------------------------------------------------
+PART 3 — THIRD-PARTY SERVICES AND TRADEMARK NOTICE
 --------------------------------------------------------------------------------
 
 1. This project depends on the McDonald's China MCP Server
@@ -38,5 +79,4 @@ NOTICE — Third-party services and upstream repository
    owners and are used here solely for descriptive identification. Nothing in
    this project grants any trademark rights.
 
-3. The McDonald's MCP service is available for mainland China (excluding
-   Hong Kong, Macao and Taiwan) only.
+3. The McDonald's MCP service is available for Chinese mainland only.

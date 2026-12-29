@@ -1,4 +1,5 @@
 """optimizer 券组合优化器单元测试。"""
+from datetime import date, timedelta
 import json
 
 import pytest
@@ -258,7 +259,7 @@ class TestCrossChannelSection:
         import json
         deals = [{"id": "t1", "platform": "meituan", "title": "满40减14代金券",
                   "price": 25.9, "face_value": 40.0, "channel": "store",
-                  "time": "limited", "valid_until": "2026-11-30", "notes": ""}]
+                  "time": "limited", "valid_until": (date.today() + timedelta(days=30)).isoformat(), "notes": ""}]
         f = tmp_path / "deals.json"
         f.write_text(json.dumps(deals), encoding="utf-8")
         monkeypatch.setenv("MCD_DEALS_FILE", str(f))
@@ -284,7 +285,7 @@ class TestCrossChannelSection:
         from optimizer import cross_channel_section
         deals = [{"id": "t1", "platform": "meituan", "title": "满40减14代金券",
                   "price": 38.0, "face_value": 40.0, "channel": "store",
-                  "time": "limited", "valid_until": "2026-11-30", "notes": ""}]
+                  "time": "limited", "valid_until": (date.today() + timedelta(days=30)).isoformat(), "notes": ""}]
         f = tmp_path / "deals.json"
         f.write_text(json.dumps(deals), encoding="utf-8")
         monkeypatch.setenv("MCD_DEALS_FILE", str(f))

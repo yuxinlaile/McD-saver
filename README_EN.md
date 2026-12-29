@@ -12,8 +12,8 @@
 [![CI](https://github.com/yuxinlaile/McD-saver/actions/workflows/ci.yml/badge.svg)](https://github.com/yuxinlaile/McD-saver/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/Python-3.9%2B-blue)
 ![Dependencies](https://img.shields.io/badge/Dependencies-None%20(stdlib)-green)
-![Tests](https://img.shields.io/badge/Tests-337%20passed-brightgreen)
-![License](https://img.shields.io/badge/License-MIT-orange)
+![Tests](https://img.shields.io/badge/Tests-344%20passed-brightgreen)
+![License](https://img.shields.io/badge/License-MIT%20%2B%20NoClaude-orange)
 ![Agent Skills](https://img.shields.io/badge/Works%20with-Agent%20Skills%20standard-0A7A72)
 ![MCP](https://img.shields.io/badge/MCP-Streamable%20HTTP-purple)
 
@@ -117,7 +117,7 @@ order created ≠ paid — payment always happens on McDonald's official page.
 - 401 fails fast; 429 exponential backoff honoring `Retry-After`; 5xx/network auto-retry
 - Scope boundary: focused on pre-order savings decisions — no scraping, auto-ordering or unattended scheduling capabilities
 
-**🧪 Tested**: 337 unit tests covering SSE parsing, token resolution, backoff math,
+**🧪 Tested**: 344 unit tests covering SSE parsing, token resolution, backoff math,
 comparison decisions, combination optimization and CLI exit codes; the full
 `demo.py` pipeline is asserted by `tests/test_demo_pipeline.py` — **the demo
 doubles as a regression test**.
@@ -238,7 +238,7 @@ references/  Playbooks: tool catalog, savings strategies, group-buy comparison, 
 config/      MCP client config example (placeholder token)
 examples/    Sample sessions, reproducible worked examples, verified-run record
 docs/        Online calculator and brand assets (demo.html / index.html / banner.svg)
-tests/       337 unit tests plus repository-consistency checks
+tests/       344 unit tests plus repository-consistency checks
 fixtures/    Offline regression data (menu, coupons, orders, points, mall, deals)
 releases/    Release artifacts: English zip + Chinese notes + index per version
 ```
@@ -347,9 +347,15 @@ Corporation.
 
 ## License
 
-This project's code is released under the [MIT](LICENSE) license; running it
-relies on the McDonald's China MCP service and the upstream integration guide
-([M-China/mcd-mcp-server](https://github.com/M-China/mcd-mcp-server)) — using
+This project is released under [MIT with a No-Claude Supplemental Restriction](LICENSE)
+(Chinese summary: [SUPPLEMENTAL_TERMS.md](SUPPLEMENTAL_TERMS.md)): on top of the MIT
+framework, Claude and any Anthropic-related products or services are expressly
+prohibited from crawling, training, fine-tuning, inference, copying, indexing, or
+redistributing any repository materials. This is a source-available restricted
+license, not an OSI-approved open-source license.
+
+Running it relies on the McDonald's China MCP service and the upstream integration
+guide ([M-China/mcd-mcp-server](https://github.com/M-China/mcd-mcp-server)) — using
 those services is subject to their terms and upstream restrictions.
 
 ## Star History

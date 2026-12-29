@@ -3,7 +3,7 @@
 仓库已从 `maimai-saver` 更名为 `McD-saver`（包名 `mcd-saver`）。本文件锁定：
 1. 当前身份字段（包名 / 技能名 / 客户端 UA）不再使用旧名；
 2. 旧环境变量仍被兼容（不破坏用户既有配置），但新变量优先；
-3. 旧名不得再出现在「当前身份字段」中（历史记录 CHANGELOG/workbuddy.md 除外）。
+3. 旧名不得再出现在「当前身份字段」中（历史记录 CHANGELOG 除外）。
 """
 import re
 from pathlib import Path
@@ -15,7 +15,7 @@ REPO = Path(__file__).resolve().parent.parent
 OLD_NAME = "maimai-saver"
 OLD_BRAND = re.compile(r"maimai[-_]saver", re.IGNORECASE)
 # 这些文件记录历史事实（改名过程），允许出现旧名
-HISTORY_FILES = {"CHANGELOG.md", "workbuddy.md", "tests/test_brand_rename.py"}
+HISTORY_FILES = {"CHANGELOG.md", "tests/test_brand_rename.py"}
 
 
 class TestBrandIdentity:

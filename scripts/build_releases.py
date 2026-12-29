@@ -159,7 +159,7 @@ def render_doc(version: str, date: str, changelog: str, checksum: str) -> str:
 | 英文发行包 | `{pkg}` |
 | SHA-256 | `{checksum}` |
 | 仓库 | <{repo}> |
-| 许可证 | MIT |
+| 许可证 | MIT + No-Claude |
 
 ## 安装
 

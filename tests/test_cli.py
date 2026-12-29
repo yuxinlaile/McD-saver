@@ -1,4 +1,5 @@
 """CLI 端到端冒烟测试（不发起网络请求）。"""
+from datetime import date, timedelta
 import os
 import subprocess
 import sys
@@ -63,7 +64,7 @@ class TestDealCompareCli:
             [
                 "add", "--platform", "meituan", "--title", "满40减14代金券",
                 "--price", "25.9", "--face", "40", "--channel", "store",
-                "--time", "limited", "--valid-until", "2026-11-30",
+                "--time", "limited", "--valid-until", (date.today() + timedelta(days=30)).isoformat(),
             ],
             env,
         )

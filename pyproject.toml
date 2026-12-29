@@ -8,14 +8,14 @@ version = "2.6.0"
 description = "麦麦省钱助手 —— 基于麦当劳中国官方 MCP 的省钱点餐 Agent Skill / CLI（下单前强制省钱四步检查）"
 readme = "README.md"
 requires-python = ">=3.9"
-license = { text = "MIT" }
-authors = [{ name = "yuxinlaile" }]
+license = { text = "MIT with No-Claude Supplemental Restriction (LicenseRef-McD-Saver-NoClaude)" }
+authors = [{ name = "McD Saver contributors" }]
 keywords = ["mcp", "mcdonalds", "coupon", "price-comparison", "agent-skill"]
 classifiers = [
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.9",
     "Programming Language :: Python :: 3.13",
-    "License :: OSI Approved :: MIT License",
+    "License :: Other/Proprietary License",
     "Topic :: Office/Business :: Financial",
 ]
 dependencies = []  # 运行时零第三方依赖（承诺见 README 徽章）

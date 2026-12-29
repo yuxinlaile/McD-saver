@@ -12,8 +12,8 @@
 [![CI](https://github.com/yuxinlaile/McD-saver/actions/workflows/ci.yml/badge.svg)](https://github.com/yuxinlaile/McD-saver/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/Python-3.9%2B-blue)
 ![Dependencies](https://img.shields.io/badge/Dependencies-None%20(stdlib)-green)
-![Tests](https://img.shields.io/badge/Tests-337%20passed-brightgreen)
-![License](https://img.shields.io/badge/License-MIT-orange)
+![Tests](https://img.shields.io/badge/Tests-344%20passed-brightgreen)
+![License](https://img.shields.io/badge/License-MIT%20%2B%20NoClaude-orange)
 ![Agent Skills](https://img.shields.io/badge/Works%20with-Agent%20Skills%20standard-0A7A72)
 ![MCP](https://img.shields.io/badge/MCP-Streamable%20HTTP-purple)
 
@@ -112,7 +112,7 @@
 - 401 快速失败、429 指数退避尊重 `Retry-After`、5xx/网络错误自动重试
 - 范围边界：聚焦下单前的省钱决策——不包含爬虫、自动下单、无人值守定时领券等自动化能力
 
-**🧪 测试保障**：337 个单元测试覆盖 SSE 解析、Token 解析、退避计算、比价决策、
+**🧪 测试保障**：344 个单元测试覆盖 SSE 解析、Token 解析、退避计算、比价决策、
 组合优化与 CLI 退出码；`demo.py` 全链路输出被 `tests/test_demo_pipeline.py`
 断言——**demo 即回归测试**。
 
@@ -226,7 +226,7 @@ references/  方法论手册：工具目录、省钱策略、团购比价、场�
 config/      MCP 客户端配置示例（占位符 Token）
 examples/    示例会话、可复现算例与真实环境验证记录
 docs/        在线试算页与品牌资源（demo.html / index.html / banner.svg）
-tests/       337 项单元测试 + 规范一致性校验
+tests/       344 项单元测试 + 规范一致性校验
 fixtures/    离线回归数据（菜单、券、订单、积分、商城、团购）
 releases/    发布产物：每版英文压缩包 + 中文说明 + 索引
 ```
@@ -331,9 +331,14 @@ releases/    发布产物：每版英文压缩包 + 中文说明 + 索引
 
 ## 许可证
 
-本项目代码以 [MIT](LICENSE) 许可证发布；运行依赖麦当劳中国 MCP 服务及上游
-集成指南仓库（[M-China/mcd-mcp-server](https://github.com/M-China/mcd-mcp-server)），
-相关使用须遵守其服务条款与上游限制。
+本项目以 [MIT + 禁止 Claude 使用补充协议](LICENSE) 发布（中文摘要见
+[SUPPLEMENTAL_TERMS.md](SUPPLEMENTAL_TERMS.md)）：在 MIT 基础框架上，明确禁止 Claude
+及 Anthropic 相关产品/服务以抓取、训练、微调、推理、复制、索引或再分发等任何方式使用
+本仓库内容。本项目为源代码可见的受限许可，非 OSI 认证的开源许可证。
+
+运行依赖麦当劳中国 MCP 服务及上游集成指南仓库
+（[M-China/mcd-mcp-server](https://github.com/M-China/mcd-mcp-server)），
+相关使用须遵守其服务条款与上游限制；相关商标权利归属麦当劳公司。
 
 ## Star History
 
